@@ -1,11 +1,18 @@
+const Trip = require('../models/travlr');
 
-const trips = require('../../data/trips.json');
+// Retrieve trip information from MongoDB.
+const travel = async (req, res) => {
+  try {
+    const trips = await Trip.find({}).lean();
 
-const travel = (req, res) => {
-  res.render('travel', {
-    title: 'Travlr Getaways - Travel',
-    trips: trips
-  });
+    res.render('travel', {
+      title: 'Travlr Getaways - Travel',
+      trips: trips
+    });
+  } catch (err) {
+    console.error('Error retrieving trips:', err);
+    res.status(500).send('Unable to retrieve trips');
+  }
 };
 
 module.exports = { travel };
