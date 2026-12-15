@@ -1,13 +1,34 @@
 <nav class="navbar navbar-dark bg-dark">
   <div class="container">
+
     <a class="navbar-brand" routerLink="/">
       Travlr Getaways Admin
     </a>
 
-    <button class="btn btn-success"
-            routerLink="/add-trip">
-      Add Trip
-    </button>
+    <div class="d-flex gap-2">
+
+      <button
+        *ngIf="!isLoggedIn()"
+        class="btn btn-primary"
+        routerLink="/login">
+        Login
+      </button>
+
+      <button
+        *ngIf="isLoggedIn()"
+        class="btn btn-success"
+        routerLink="/add-trip">
+        Add Trip
+      </button>
+
+      <button
+        *ngIf="isLoggedIn()"
+        class="btn btn-danger"
+        (click)="logout()">
+        Logout
+      </button>
+
+    </div>
   </div>
 </nav>
 

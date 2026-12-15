@@ -1,8 +1,4 @@
-<div class="card h-100 shadow-sm">
-
-  <div class="card-header">
-    {{ trip.name }}
-  </div>
+<div class="card h-100">
 
   <img
     [src]="'http://localhost:3000/images/' + trip.image"
@@ -29,17 +25,21 @@
       ${{ trip.perPerson }} per person
     </p>
 
-    <button
-      class="btn btn-primary me-2"
-      [routerLink]="['/edit-trip', trip.code]">
-      Edit Trip
-    </button>
+    <div *ngIf="isLoggedIn()">
 
-    <button
-      class="btn btn-danger"
-      (click)="deleteTrip()">
-      Delete Trip
-    </button>
+      <button
+        class="btn btn-primary me-2"
+        [routerLink]="['/edit-trip', trip.code]">
+        Edit Trip
+      </button>
+
+      <button
+        class="btn btn-danger"
+        (click)="deleteTrip()">
+        Delete Trip
+      </button>
+
+    </div>
 
   </div>
 

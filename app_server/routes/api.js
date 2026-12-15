@@ -1,20 +1,36 @@
 const express = require('express');
 const router = express.Router();
-const tripsController = require('../controllers/trips');
+const { expressjwt } = require('express-jwt');
 
-// Get all trips.
+const tripsController = require('../controllers/trips');
+const authController = require('../controllers/authentication');
+
+// Verify authentication tokens.
+const auth = expressjwt({
+    secret: process.env.JWT_SECRET,
+    algorithms: ['HS256'],
+    requestProperty: 'auth'
+});
+
+// Login endpoint.
+router.post('/login', authController.login);
+
+// Restricted registration endpoint.
+router.post('/register', auth, authController.register);
+
+// Get all trips - public access.
 router.get('/trips', tripsController.tripsList);
 
-// Get a single trip by its code.
+// Get a single trip - public access.
 router.get('/trips/:tripCode', tripsController.tripsFindByCode);
 
-// Add a new trip.
-router.post('/trips', tripsController.tripsAddTrip);
+// Add a trip - authentication required.
+router.post('/trips', auth, tripsController.tripsAddTrip);
 
-// Update an existing trip.
-router.put('/trips/:tripCode', tripsController.tripsUpdateTrip);
+// Update a trip - authentication required.
+router.put('/trips/:tripCode', auth, tripsController.tripsUpdateTrip);
 
-// Delete an existing trip.
-router.delete('/trips/:tripCode', tripsController.tripsDeleteTrip);
+// Delete a trip - authentication required.
+router.delete('/trips/:tripCode', auth, tripsController.tripsDeleteTrip);
 
 module.exports = router;

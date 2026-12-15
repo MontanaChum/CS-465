@@ -2,6 +2,7 @@ import { Component, Input } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { TripDataService } from '../services/trip-data.service';
+import { AuthenticationService } from '../services/authentication.service';
 
 @Component({
   selector: 'app-trip-card',
@@ -14,9 +15,21 @@ export class TripCardComponent {
 
   @Input() trip: any;
 
-  constructor(private tripDataService: TripDataService) {}
+  constructor(
+    private tripDataService: TripDataService,
+    private authService: AuthenticationService
+  ) {}
+
+  isLoggedIn(): boolean {
+    return this.authService.isLoggedIn();
+  }
 
   deleteTrip(): void {
+
+    if (!this.isLoggedIn()) {
+      alert('Please log in first.');
+      return;
+    }
 
     const confirmed = window.confirm(
       'Are you sure you want to delete ' + this.trip.name + '?'
