@@ -1,0 +1,33 @@
+
+[
+    {
+        "code": "GAL001",
+        "name": "Gale Reef",
+        "length": "4 nights / 5 days",
+        "start": "2027-01-15",
+        "resort": "Gale Reef Resort",
+        "perPerson": "799.00",
+        "image": "reef1.jpg",
+        "description": "Enjoy a relaxing vacation at Gale Reef with beautiful beaches, clear water, snorkeling, and tropical scenery."
+    },
+    {
+        "code": "DAW001",
+        "name": "Dawson's Reef",
+        "length": "5 nights / 6 days",
+        "start": "2027-02-15",
+        "resort": "Dawson's Reef Resort",
+        "perPerson": "899.00",
+        "image": "reef2.jpg",
+        "description": "Explore Dawson's Reef and experience colorful marine life, scuba diving, sandy beaches, and ocean views."
+    },
+    {
+        "code": "CLA001",
+        "name": "Claire's Reef",
+        "length": "6 nights / 7 days",
+        "start": "2027-03-15",
+        "resort": "Claire's Reef Resort",
+        "perPerson": "999.00",
+        "image": "reef3.jpg",
+        "description": "Spend a week at Claire's Reef enjoying tropical beaches, swimming, outdoor activities, and a peaceful resort experience."
+    }
+]
